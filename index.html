@@ -38,7 +38,7 @@
     text-shadow: 1px 1px 0 #dcecf7, 2px 2px 0 #bfd8ea, 3px 3px 0 #a3c3dc, 5px 7px 6px rgba(4, 32, 63, 0.45);
   }
 
-  /* What shows when: the overview (all three names), a chosen project, and once you've dived */
+  /* What shows when: the overview (all the names), a chosen project, and once you've dived */
   .surface-ui, .focus-ui { transition: opacity 0.35s ease; }
   .focused .surface-ui, :root:not(.focused) .focus-ui, .dived .focus-only-top {
     opacity: 0; pointer-events: none; visibility: hidden; transition: opacity 0.35s ease, visibility 0s 0.35s;
@@ -161,13 +161,15 @@
     display: block; margin-top: 14px; white-space: nowrap;
     font-size: clamp(0.85rem, 1.4vw, 1rem); font-weight: 600; color: var(--ink-quiet); text-shadow: var(--outline);
   }
-  #p1 { --x: 27%; --y: 40%; }
-  #p2 { --x: 68%; --y: 33%; }
-  #p3 { --x: 50%; --y: 69%; }
+  #p1 { --x: 27%; --y: 36%; }
+  #p2 { --x: 70%; --y: 30%; }
+  #p3 { --x: 31%; --y: 70%; }
+  #p4 { --x: 70%; --y: 63%; }
   @media (max-width: 720px) {
-    #p1 { --x: 50%; --y: 31%; }
-    #p2 { --x: 50%; --y: 51%; }
-    #p3 { --x: 50%; --y: 71%; }
+    #p1 { --x: 50%; --y: 27%; }
+    #p2 { --x: 50%; --y: 43%; }
+    #p3 { --x: 50%; --y: 59%; }
+    #p4 { --x: 50%; --y: 75%; }
     .float { padding: 18px 20px; }
   }
   .hint {
@@ -192,6 +194,7 @@
   <button class="float" id="p1" type="button" data-name="QuestForge"><span class="word">QuestForge</span><span class="sub">a habit tracker played as an RPG</span></button>
   <button class="float" id="p2" type="button" data-name="Airwaves"><span class="word">Airwaves</span><span class="sub">live radio on a 3D globe</span></button>
   <button class="float" id="p3" type="button" data-name="Agent Arena"><span class="word">Agent Arena</span><span class="sub">AI personalities playing games</span></button>
+  <button class="float" id="p4" type="button" data-name="Cairnlight"><span class="word">Cairnlight</span><span class="sub">ask your notes, get cited answers</span></button>
 </main>
 
 <p class="hint" id="hint" aria-live="polite">Move across the water. Pick a project to dive in.</p>
@@ -291,6 +294,38 @@
         <ul class="links">
           <li><a href="https://agent-arena-khaki.vercel.app" target="_blank" rel="noopener">Live demo <span>agent-arena-khaki.vercel.app</span></a></li>
           <li><a href="https://github.com/TabascoSlim/agent-arena" target="_blank" rel="noopener">Code <span>github.com/TabascoSlim/agent-arena</span></a></li>
+        </ul>
+        <h3>Contact</h3>
+        <ul class="links contact"></ul>
+      </section>
+    </article>
+
+    <article class="project" data-project="3" aria-label="Cairnlight">
+      <section class="zone" data-label="What it is">
+        <h2>Cairnlight</h2>
+        <p>Ask questions of an Obsidian notes vault and get answers that cite the exact note and passage. Click a citation and the note opens beside the answer with that passage highlighted. When the notes don't hold the answer, it says &ldquo;I don't know based on your notes&rdquo; instead of guessing.</p>
+        <p>Answers come from a local model by default, so nothing leaves your machine. With an API key, Claude answers instead.</p>
+        <h3>Built with</h3>
+        <ul class="stack"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL + pgvector</li><li>Ollama (local models)</li><li>Claude API</li><li>MCP server</li><li>Vitest</li><li>Docker</li></ul>
+      </section>
+      <section class="zone" data-label="A closer look">
+        <h2>A closer look</h2>
+        <div class="shots">
+          <figure class="wide"><img src="media/cairnlight/ask.gif" width="960" height="504" loading="lazy" decoding="async" alt="Asking who Irene Adler married: the answer streams in with a citation, and clicking the citation opens Godfrey Norton's note with the passage highlighted"><figcaption>Ask a question, then open the citation to see the exact passage</figcaption></figure>
+          <figure class="wide"><img src="media/cairnlight/search.gif" width="960" height="504" loading="lazy" decoding="async" alt="Searching for where the photograph is hidden: results show highlighted matches, and opening one jumps to the passage in A Scandal in Bohemia"><figcaption>Hybrid search, straight to the matching lines</figcaption></figure>
+          <figure><img src="media/cairnlight/ask.jpg" width="1280" height="672" loading="lazy" decoding="async" alt="An answer about Irene Adler's marriage citing source 4, with Godfrey Norton's note open beside it and the cited lines highlighted"><figcaption>Every claim cites its passage</figcaption></figure>
+          <figure><img src="media/cairnlight/note.jpg" width="1280" height="672" loading="lazy" decoding="async" alt="The note A Scandal in Bohemia with Holmes's plan highlighted and the notes that link to it listed on the right"><figcaption>A note with its backlinks</figcaption></figure>
+          <figure class="wide"><img src="media/cairnlight/evals.jpg" width="1280" height="1120" loading="lazy" decoding="async" alt="The evals page: a table of scores for retrieval, citations, groundedness and honest refusals, and a chart of the scores across runs"><figcaption>Eval scores, and how they changed from run to run</figcaption></figure>
+        </div>
+        <p>Search combines Postgres full-text search, for exact names and terms, with meaning search from a small embedding model that runs locally. Follow-up questions like &ldquo;is it not 96 hours?&rdquo; are rewritten into a full question, and the page shows what was actually searched. Claude Desktop can use the same notes through a read-only MCP server.</p>
+        <p>I measured it instead of assuming it works. A question set I reviewed by hand scores retrieval, citations, groundedness and honest refusals on every run. On the Sherlock Holmes sample vault, the right note is in the top 5 results 91% of the time, every citation points at a passage that was actually sent, and it said &ldquo;I don't know&rdquo; on all 8 questions the notes can't answer.</p>
+        <p>I built it with Claude as my coding partner. I planned each version, reviewed every eval question myself and decided what to fix and what to leave as a known limitation.</p>
+      </section>
+      <section class="zone" data-label="Links">
+        <h2>See it</h2>
+        <ul class="links">
+          <li><a href="https://github.com/TabascoSlim/cairnlight" target="_blank" rel="noopener">Code and write-up <span>github.com/TabascoSlim/cairnlight</span></a></li>
+          <li><a href="https://github.com/TabascoSlim/cairnlight/blob/main/docs/DESIGN.md" target="_blank" rel="noopener">How it's built <span>design notes</span></a></li>
         </ul>
         <h3>Contact</h3>
         <ul class="links contact"></ul>
